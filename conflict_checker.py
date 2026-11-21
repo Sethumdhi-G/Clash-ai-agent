@@ -69,7 +69,7 @@ def detect_conflicts(file_path="Schedules-Data.xlsx", buffer_minutes=0):
     return conflicts
 
 
-# Quick terminal test when running this file directly
+# Terminal test 
 if __name__ == "__main__":
     found_conflicts = detect_conflicts()
     print(f"Total conflicts found: {len(found_conflicts)}\n")
