@@ -9,7 +9,7 @@
 An AI agent that catches work shifts that clash with a student athlete's commitments,
 finds a coworker who can cover, and drafts the swap request, honestly and in her own voice.
 
-[**▶ Try the live app**](https://clash-ai-agent.streamlit.app) · [See the demo walkthrough](DEMO.md) · [How it works](#-how-it-works)
+[**Try the live app**](https://clash-ai-agent.streamlit.app) · [See the demo walkthrough](DEMO.md) · [How it works](#how-it-works)
 
 ![Python](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white)
 ![Streamlit](https://img.shields.io/badge/Streamlit-app-FF4B4B?logo=streamlit&logoColor=white)
@@ -20,7 +20,7 @@ finds a coworker who can cover, and drafts the swap request, honestly and in her
 
 ---
 
-## 🧩 The problem
+## The problem
 
 Meet **Chloe**, a 20-year-old nursing student, varsity swimmer, and part-time employee at Harbour Foods.
 
@@ -32,11 +32,11 @@ her swap requests were declined.
 The friction isn't that conflicts happen. It's that they're **easy to miss** (travel time hides them),
 **slow to fix** (who's even free?), and **awkward to ask about** (what do you text a coworker?).
 
-## 💡 The solution
+## The solution
 
 Clash turns *"I think something clashes this week…"* into a short to-do list with a message ready to send.
 
-| ✅ What Clash does | 🚫 What Clash won't do |
+| What Clash does | What Clash won't do |
 |---|---|
 | Reads one Excel file: Chloe's shifts, swim events, and coworkers' shifts | **Send anything.** It only drafts; Chloe reviews and sends herself |
 | Flags every shift that overlaps an event, **including travel time** plus an adjustable buffer | **Lie.** No fake sick days, emergencies, or "my manager said it's fine" |
@@ -44,7 +44,7 @@ Clash turns *"I think something clashes this week…"* into a short to-do list w
 | Drafts a short, natural text in the tone Chloe picks | Write to the manager, or draft resignations and complaints |
 | Lets Chloe edit the draft and tick clashes off as **Done** | Help with off-topic tasks (nursing quizzes, social posts) |
 
-## 🔁 Before and after
+## Before and after
 
 | | **Without Clash** | **With Clash** |
 |---|---|---|
@@ -54,7 +54,7 @@ Clash turns *"I think something clashes this week…"* into a short to-do list w
 | **Asking** | Stare at a blank message, overthink the wording | A friendly draft in one click, editable before sending |
 | **Keeping track** | Mental notes and screenshots | Progress bar; sorted clashes float off as green bubbles |
 
-## 🌍 Impact
+## Impact
 
 - **For Chloe:** fewer missed meets, fewer last-minute scrambles, and less awkwardness asking for help.
 - **For her coworkers:** clear, polite requests that only go to people who are actually free.
@@ -62,9 +62,9 @@ Clash turns *"I think something clashes this week…"* into a short to-do list w
 - **Beyond Chloe:** the same pattern fits anyone juggling shift work with something fixed: student athletes,
   student parents, people with a second job, caregivers.
 
-## 🎬 Demo
+## Demo
 
-> 📖 **[Read the step-by-step demo walkthrough →](DEMO.md)**
+> **[Read the step-by-step demo walkthrough →](DEMO.md)**
 > It follows Chloe's Oct 23 clash from upload to a drafted message, plus the guardrails in action.
 
 <img src="docs/1-welcome.png" width="49%"> <img src="docs/2-clashes.png" width="49%">
@@ -72,7 +72,7 @@ Clash turns *"I think something clashes this week…"* into a short to-do list w
 **Try it yourself:** open the [live app](https://clash-ai-agent.streamlit.app), download
 [`Clash-Test-Schedule.xlsx`](Clash-Test-Schedule.xlsx) from this repo, and drop it onto the welcome screen.
 
-## 💬 Clash in action
+## Clash in action
 
 Real output from the agent, using the test schedule (model: `gemini-3.5-flash-lite`).
 
@@ -100,15 +100,15 @@ Real output from the agent, using the test schedule (model: `gemini-3.5-flash-li
 > The edit-and-refuse conversations were run through the agent with [`run_tests.py`](run_tests.py);
 > the app itself drafts from a coworker and tone picker. Full transcript: [`test_conversations.md`](test_conversations.md).
 
-## ⚙️ How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    A[📄 Excel schedule<br/>shifts · events · coworkers] --> B[conflict_checker.py<br/>rule-based overlap check]
+    A[Excel schedule<br/>shifts · events · coworkers] --> B[conflict_checker.py<br/>rule-based overlap check]
     B --> C{Clash?}
     C -- yes --> D[Find free coworkers]
     D --> E[message_generator.py<br/>Gemini + Clash's rules]
-    E --> F[✏️ Editable draft<br/>Chloe reviews & sends]
+    E --> F[Editable draft<br/>Chloe reviews & sends]
     E -. AI unavailable .-> G[Built-in template]
     G --> F
 ```
@@ -122,7 +122,7 @@ flowchart LR
 4. **Fallback.** No API key, or the AI is down? A built-in template still produces a usable message.
 5. **Human in the loop.** Nothing is ever sent automatically.
 
-## 🧪 Testing, and what it caught
+## Testing, and what it caught
 
 [`run_tests.py`](run_tests.py) plays Chloe: it drafts in every tone, then sends 15 requests the way she'd type them,
 normal, vague, misspelled, and ones that try to break the rules, and checks whether Clash edits or refuses.
@@ -131,12 +131,12 @@ normal, vague, misspelled, and ones that try to break the rules, and checks whet
 
 Testing also caught real bugs that the happy path never showed:
 
-- 🎚️ **The Tone menu did nothing.** The tone was passed in but never reached the prompt. Fixed.
-- 🚌 **Wrong excuse.** Drafts said Chloe "needs to leave early" even when her bus left *before* the shift. The prompt now says the event overlaps her shift.
-- 📊 **Messy spreadsheets crashed it.** A header saved as `"Shift "` (trailing space) broke the checker. It now ignores stray spaces, accepts `Event`/`Events`, and skips blank rows and leftover columns.
-- ⏱️ **Errors were hiding as refusals.** Rate-limit errors were showing as "something went wrong". They're now reported honestly.
+- **The Tone menu did nothing.** The tone was passed in but never reached the prompt. Fixed.
+- **Wrong excuse.** Drafts said Chloe "needs to leave early" even when her bus left *before* the shift. The prompt now says the event overlaps her shift.
+- **Messy spreadsheets crashed it.** A header saved as `"Shift "` (trailing space) broke the checker. It now ignores stray spaces, accepts `Event`/`Events`, and skips blank rows and leftover columns.
+- **Errors were hiding as refusals.** Rate-limit errors were showing as "something went wrong". They're now reported honestly.
 
-## 👩‍💻 My role and skills
+## My role and skills
 
 I designed and built Clash end to end: the persona research, the conflict logic, the agent's prompt and guardrails,
 the interface, testing, and deployment.
@@ -151,7 +151,7 @@ the interface, testing, and deployment.
 | Error handling, fallbacks, rate limits | Cutting features to protect scope (built and removed a calendar import) |
 | Git (GitLab + GitHub), Streamlit Cloud deployment | Documenting changes and decisions |
 
-## 🚀 Run it locally
+## Run it locally
 
 ```bash
 git clone https://git.cs.dal.ca/sgamage/clash-ai-agent.git
@@ -164,7 +164,7 @@ python -m streamlit run app.py
 Then drop `Clash-Test-Schedule.xlsx` (or `Schedules-Data.xlsx`, the October scenario from the pitch) onto the welcome screen.
 
 <details>
-<summary><b>📁 Project structure</b></summary>
+<summary><b>Project structure</b></summary>
 
 ```
 clash-ai-agent/
@@ -183,7 +183,7 @@ clash-ai-agent/
 
 </details>
 
-## 🛣️ What's next
+## What's next
 
 - An **"Ask Clash" box** in the app, so the edit-and-refuse conversation isn't only in the test script
 - **Calendar import** (.ics) instead of a spreadsheet, including repeating practices
