@@ -1,5 +1,6 @@
-import pandas as pd
 from datetime import timedelta
+
+import pandas as pd
 
 
 def load_schedules(file_path="Schedules-Data.xlsx"):
@@ -7,6 +8,13 @@ def load_schedules(file_path="Schedules-Data.xlsx"):
     shifts_df = pd.read_excel(file_path, sheet_name="Chloe_Shifts")
     swim_df = pd.read_excel(file_path, sheet_name="Chloe_Swim")
     coworkers_df = pd.read_excel(file_path, sheet_name="Coworkers")
+
+    # Tidy up: ignore stray spaces in headers, leftover "Unnamed" columns and blank rows
+    for df in (shifts_df, swim_df, coworkers_df):
+        df.columns = df.columns.astype(str).str.strip()
+    swim_df = swim_df.rename(columns={"Events": "Event"})  # accept "Event" or "Events"
+    coworkers_df = coworkers_df.loc[:, ~coworkers_df.columns.str.startswith("Unnamed")]
+    shifts_df, swim_df, coworkers_df = (df.dropna(how="all") for df in (shifts_df, swim_df, coworkers_df))
 
     # Convert date/time columns to proper datetime objects
     shifts_df["Start"] = pd.to_datetime(shifts_df["Start"])
@@ -69,7 +77,7 @@ def detect_conflicts(file_path="Schedules-Data.xlsx", buffer_minutes=0):
     return conflicts
 
 
-# Terminal test 
+# Terminal test
 if __name__ == "__main__":
     found_conflicts = detect_conflicts()
     print(f"Total conflicts found: {len(found_conflicts)}\n")
